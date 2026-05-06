@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBALLAGE & CO. — Sacs Pro & Premium · Sénégal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --ink: #1A1612;
+    --brown: #5C3D2E;
+    --caramel: #C4883A;
+    --gold: #D4A853;
+    --muted: #8C7B6B;
+    --border: #DDD5C8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--caramel);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--caramel);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s;
+  }
+  nav.scrolled { border-color: var(--border); }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+  }
+  .logo img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+  }
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .logo-text small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    font-weight: 300;
+    font-family: 'Jost', sans-serif;
+    color: var(--caramel);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    background: var(--ink);
+    padding: 12px 28px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--brown); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative;
+  }
+  .hero-text::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 32px;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5.5vw, 84px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--caramel);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 400px;
+    font-weight: 300;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.6s;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--caramel);
+    color: var(--warm-white);
+    padding: 16px 44px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-2px); }
+
+  .btn-secondary {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s;
+  }
+  .btn-secondary::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--muted);
+    transition: width 0.3s, background 0.3s;
+  }
+  .btn-secondary:hover { color: var(--ink); }
+  .btn-secondary:hover::before { width: 48px; background: var(--ink); }
+
+  .hero-visual {
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-bag-illustration {
+    width: 60%;
+    max-width: 340px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards 0.6s;
+    filter: drop-shadow(0 24px 48px rgba(92,61,46,0.18));
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 60px;
+    right: 50px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--warm-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: rotate 20s linear infinite;
+  }
+  .hero-badge-inner {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .floating-label {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 18px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat {
+    padding: 56px 60px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .stat-number span { color: var(--caramel); }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* PROCESS */
+  .section { padding: 120px 60px; }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 4vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  h2 em { font-style: italic; color: var(--caramel); }
+
+  .section-intro {
+    max-width: 320px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .process-step {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:hover { background: var(--cream); }
+  .process-step:last-child { border-right: none; }
+  .step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .step-title {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .step-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* COLLECTION */
+  .collection { background: var(--cream); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .product-card {
+    background: var(--warm-white);
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-img svg {
+    width: 55%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: drop-shadow(0 8px 24px rgba(92,61,46,0.12));
+  }
+  .product-card:hover .product-img svg { transform: scale(1.05) translateY(-8px); }
+
+  .product-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,22,18,0.5));
+    padding: 40px 32px 24px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+
+  .overlay-btn {
+    display: inline-block;
+    background: var(--caramel);
+    color: white;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  .overlay-btn:hover { background: var(--brown); }
+
+  .product-info {
+    padding: 24px 32px 32px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--caramel);
+    font-weight: 400;
+  }
+  .product-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+  }
+
+  /* PERSONALIZATION */
+  .personalization {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .perso-visual {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px;
+  }
+  .perso-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(196,136,58,0.15), transparent 70%);
+  }
+
+  .perso-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 180px;
+    color: rgba(212,168,83,0.2);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    user-select: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+  }
+
+  .perso-content {
+    background: var(--cream);
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .perso-options {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .perso-option {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .option-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--caramel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .option-icon svg { width: 20px; height: 20px; stroke: var(--caramel); fill: none; stroke-width: 1.5; }
+  .option-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .option-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { border-top: 1px solid var(--border); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  .testi-card {
+    padding: 48px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .testi-card:last-child { border-right: none; }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: var(--caramel);
+    line-height: 0.8;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .testi-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 32px;
+  }
+  .testi-author {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .testi-stars { color: var(--gold); margin-bottom: 12px; font-size: 13px; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--ink);
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(196,136,58,0.1), transparent 70%);
+  }
+
+  .cta-content h2 { color: var(--cream); }
+  .cta-content h2 em { color: var(--gold); }
+  .cta-content p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 24px;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--caramel);
+  }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select option { background: var(--ink); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .btn-submit {
+    background: var(--caramel);
+    color: var(--warm-white);
+    padding: 16px 44px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+    align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--brown); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+  }
+  .footer-brand .logo { display: block; margin-bottom: 20px; }
+  .footer-brand p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 260px;
+  }
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--ink); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-text::after { display: none; }
+    .hero-text { padding: 60px 24px; }
+    .hero-visual { min-height: 50vh; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 24px; }
+    .section { padding: 80px 24px; }
+    .section-header { flex-direction: column; gap: 24px; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .personalization { grid-template-columns: 1fr; }
+    .perso-visual { min-height: 240px; padding: 60px 24px; }
+    .perso-content { padding: 60px 24px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .testi-card { border-right: none; border-bottom: 1px solid var(--border); }
+    .cta-section { grid-template-columns: 1fr; padding: 80px 24px; }
+    footer { grid-template-columns: 1fr 1fr; padding: 60px 24px; }
+    .footer-bottom { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <img src="1000027343.png" alt="Emballage & Co." onerror="this.style.display='none'">
+    <div class="logo-text">Emballage &amp; Co.
+      <small>Pro &amp; Premium · Sénégal</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#personalisation">Personnalisation</a></li>
+    <li><a href="#processus">Notre Processus</a></li>
+    <li><a href="#avis">Avis</a></li>
+  </ul>
+  <a href="#commande" class="nav-cta">Commander</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Emballage & Co. — Pro &amp; Premium · Sénégal · Depuis 2024</p>
+    <h1>Vos sacs,<br><em>votre marque</em></h1>
+    <p class="hero-desc">Emballage & Co. crée des sacs personnalisés pro & premium pour sublimer votre identité de marque au Sénégal. Qualité artisanale, délais maîtrisés, résultat impeccable.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">Découvrir la collection</a>
+      <a href="#personalisation" class="btn-secondary">Personnaliser</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-label">Fait au Sénégal · Depuis 2024</div>
+    <!-- SVG Bag Illustration -->
+    <svg class="hero-bag-illustration" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Handle -->
+      <path d="M100 80 Q100 30 150 30 Q200 30 200 80" stroke="#5C3D2E" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <!-- Body -->
+      <rect x="40" y="80" width="220" height="240" rx="4" fill="#C4883A"/>
+      <!-- Shadow detail -->
+      <rect x="40" y="80" width="220" height="24" rx="4" fill="#B07830"/>
+      <!-- Front pocket -->
+      <rect x="70" y="170" width="160" height="110" rx="3" fill="#B07830" stroke="#9A6520" stroke-width="1"/>
+      <!-- Pocket zipper -->
+      <line x1="70" y1="182" x2="230" y2="182" stroke="#D4A853" stroke-width="2"/>
+      <circle cx="228" cy="182" r="5" fill="#D4A853"/>
+      <!-- Stitching lines -->
+      <rect x="55" y="95" width="190" height="210" rx="2" stroke="#9A6520" stroke-width="1" stroke-dasharray="6 4" fill="none"/>
+      <!-- Monogram area -->
+      <rect x="118" y="120" width="64" height="36" rx="1" fill="rgba(255,255,255,0.15)"/>
+      <!-- M initial -->
+      <text x="150" y="144" font-family="serif" font-size="22" fill="#FAF8F4" text-anchor="middle" font-style="italic">MS</text>
+      <!-- Hardware -->
+      <rect x="140" y="76" width="20" height="10" rx="2" fill="#D4A853"/>
+      <!-- Bottom feet -->
+      <circle cx="80" cy="316" r="6" fill="#9A6520"/>
+      <circle cx="220" cy="316" r="6" fill="#9A6520"/>
+    </svg>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">100%<br>Artisanal</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat reveal">
+    <div class="stat-number">500<span>+</span></div>
+    <div class="stat-label">Clients satisfaits</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-number">72<span>h</span></div>
+    <div class="stat-label">Délai de livraison</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-number">100<span>%</span></div>
+    <div class="stat-label">Satisfaction garantie</div>
+  </div>
+</div>
+
+<!-- PROCESSUS -->
+<section class="section" id="processus">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-tag">Comment ça marche</p>
+      <h2>De votre vision<br>à votre <em>création</em></h2>
+    </div>
+    <p class="section-intro">Un processus simple et transparent pour obtenir le sac qui vous ressemble, du premier contact à la livraison.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <div class="step-title">Consultation</div>
+      <p class="step-desc">Échangeons sur votre projet — style, usage, budget. Chaque création commence par une conversation.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">02</div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">Nous concevons ensemble votre sac : choix des matières, couleurs, broderies et personnalisations.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">03</div>
+      <div class="step-title">Fabrication</div>
+      <p class="step-desc">Nos artisans façonnent votre pièce à la main avec soin et précision dans notre atelier.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">04</div>
+      <div class="step-title">Livraison</div>
+      <p class="step-desc">Votre création est emballée avec élégance et expédiée directement chez vous en 48h.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section collection" id="collection">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-tag">Nos Produits</p>
+      <h2>Sacs <em>Premium</em><br>Personnalisés</h2>
+    </div>
+    <p class="section-intro">Qualité premium, impression haute définition, finition luxe. Disponibles en plusieurs formats et coloris — avec votre logo.</p>
+  </div>
+
+  <!-- PRODUCT CARDS GRID -->
+  <div class="products-showcase reveal">
+
+    <!-- Produit 1 : Sac Noir -->
+    <div class="pcard">
+      <div class="pcard-badge">Bestseller</div>
+      <div class="pcard-img-wrap">
+        <img src="sac-noir.png" alt="Sac Personnalisé Noir Premium" loading="lazy">
+        <div class="pcard-overlay">
+          <a href="#commande" class="overlay-btn">Commander</a>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-top">
+          <div>
+            <div class="pcard-name">Sac Noir Premium</div>
+            <div class="pcard-sub">Papier épais · Poignées renforcées · Finition luxe</div>
+          </div>
+          <div class="stock-badge in-stock">● En stock</div>
+        </div>
+
+        <!-- Tailles -->
+        <div class="attr-block">
+          <div class="attr-label">Taille &amp; Tarif (lot de 100)</div>
+          <div class="size-grid">
+            <div class="size-btn active" onclick="selectSize(this,'p1')">
+              <span class="sz-name">Mini</span>
+              <span class="sz-dim">18×8×22 cm</span>
+              <span class="sz-price">30 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p1')">
+              <span class="sz-name">Moyen</span>
+              <span class="sz-dim">25×11×30 cm</span>
+              <span class="sz-price">45 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p1')">
+              <span class="sz-name">XXL</span>
+              <span class="sz-dim">35×14×42 cm</span>
+              <span class="sz-price">60 000 FCFA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Couleurs -->
+        <div class="attr-block">
+          <div class="attr-label">Couleurs disponibles</div>
+          <div class="color-row">
+            <div class="color-swatch active" style="background:#1a1a1a" title="Noir" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#ffffff;border:1px solid #ddd" title="Blanc" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#F4A7B9" title="Rose" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#5B3A29" title="Marron" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#1B3A6B" title="Bleu marine" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#C4883A" title="Or/Caramel" onclick="selectColor(this)"></div>
+            <div class="color-swatch custom-color" title="Couleur personnalisée" onclick="selectColor(this)">+</div>
+          </div>
+        </div>
+
+        <!-- Stock -->
+        <div class="stock-bar-wrap">
+          <div class="stock-bar-label"><span>Stock disponible</span><span class="stock-qty">Stock limité</span></div>
+          <div class="stock-bar"><div class="stock-fill" style="width:35%;background:var(--caramel)"></div></div>
+        </div>
+
+        <a href="#commande" class="pcard-cta">Demander un devis →</a>
+      </div>
+    </div>
+
+    <!-- Produit 2 : Sac Rose -->
+    <div class="pcard">
+      <div class="pcard-badge" style="background:var(--brown)">Tendance</div>
+      <div class="pcard-img-wrap">
+        <img src="sac-rose.png" alt="Sac Personnalisé Rose Premium" loading="lazy">
+        <div class="pcard-overlay">
+          <a href="#commande" class="overlay-btn">Commander</a>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-top">
+          <div>
+            <div class="pcard-name">Sac Rose Premium</div>
+            <div class="pcard-sub">Papier kraft coloré · Impression dorée · Élégant</div>
+          </div>
+          <div class="stock-badge in-stock">● En stock</div>
+        </div>
+
+        <div class="attr-block">
+          <div class="attr-label">Taille &amp; Tarif (lot de 100)</div>
+          <div class="size-grid">
+            <div class="size-btn active" onclick="selectSize(this,'p2')">
+              <span class="sz-name">Mini</span>
+              <span class="sz-dim">18×8×22 cm</span>
+              <span class="sz-price">30 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p2')">
+              <span class="sz-name">Moyen</span>
+              <span class="sz-dim">25×11×30 cm</span>
+              <span class="sz-price">45 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p2')">
+              <span class="sz-name">XXL</span>
+              <span class="sz-dim">35×14×42 cm</span>
+              <span class="sz-price">60 000 FCFA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-block">
+          <div class="attr-label">Couleurs disponibles</div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#1a1a1a" title="Noir" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#ffffff;border:1px solid #ddd" title="Blanc" onclick="selectColor(this)"></div>
+            <div class="color-swatch active" style="background:#F4A7B9" title="Rose" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#FFB347" title="Orange" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#B19CD9" title="Lavande" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#77DD77" title="Vert pastel" onclick="selectColor(this)"></div>
+            <div class="color-swatch custom-color" title="Couleur personnalisée" onclick="selectColor(this)">+</div>
+          </div>
+        </div>
+
+        <div class="stock-bar-wrap">
+          <div class="stock-bar-label"><span>Stock disponible</span><span class="stock-qty">Bonne disponibilité</span></div>
+          <div class="stock-bar"><div class="stock-fill" style="width:68%;background:#4CAF50"></div></div>
+        </div>
+
+        <a href="#commande" class="pcard-cta">Demander un devis →</a>
+      </div>
+    </div>
+
+    <!-- Produit 3 : Sac Blanc -->
+    <div class="pcard">
+      <div class="pcard-badge" style="background:#2a7a2a">Nouveau</div>
+      <div class="pcard-img-wrap">
+        <img src="sac-blanc.png" alt="Sac Personnalisé Blanc Premium" loading="lazy">
+        <div class="pcard-overlay">
+          <a href="#commande" class="overlay-btn">Commander</a>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-top">
+          <div>
+            <div class="pcard-name">Sac Blanc Luxe</div>
+            <div class="pcard-sub">Papier mat premium · Logo en relief · Haut de gamme</div>
+          </div>
+          <div class="stock-badge in-stock">● En stock</div>
+        </div>
+
+        <div class="attr-block">
+          <div class="attr-label">Taille &amp; Tarif (lot de 100)</div>
+          <div class="size-grid">
+            <div class="size-btn active" onclick="selectSize(this,'p3')">
+              <span class="sz-name">Mini</span>
+              <span class="sz-dim">18×8×22 cm</span>
+              <span class="sz-price">30 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p3')">
+              <span class="sz-name">Moyen</span>
+              <span class="sz-dim">25×11×30 cm</span>
+              <span class="sz-price">45 000 FCFA</span>
+            </div>
+            <div class="size-btn" onclick="selectSize(this,'p3')">
+              <span class="sz-name">XXL</span>
+              <span class="sz-dim">35×14×42 cm</span>
+              <span class="sz-price">60 000 FCFA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="attr-block">
+          <div class="attr-label">Couleurs disponibles</div>
+          <div class="color-row">
+            <div class="color-swatch" style="background:#1a1a1a" title="Noir" onclick="selectColor(this)"></div>
+            <div class="color-swatch active" style="background:#ffffff;border:1px solid #ddd" title="Blanc" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#F5F5DC" title="Crème" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#E8D5B7" title="Beige" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#C0C0C0" title="Argenté" onclick="selectColor(this)"></div>
+            <div class="color-swatch" style="background:#C4883A" title="Or" onclick="selectColor(this)"></div>
+            <div class="color-swatch custom-color" title="Couleur personnalisée" onclick="selectColor(this)">+</div>
+          </div>
+        </div>
+
+        <div class="stock-bar-wrap">
+          <div class="stock-bar-label"><span>Stock disponible</span><span class="stock-qty">Stock limité</span></div>
+          <div class="stock-bar"><div class="stock-fill" style="width:25%;background:#e07a00"></div></div>
+        </div>
+
+        <a href="#commande" class="pcard-cta">Demander un devis →</a>
+      </div>
+    </div>
+
+  </div><!-- end products-showcase -->
+
+  <!-- FORMATS BANNER -->
+  <div class="formats-banner reveal">
+    <div class="formats-img">
+      <img src="sac-noir-formats.jpg" alt="Formats disponibles Mini Moyen XXL">
+    </div>
+    <div class="formats-content">
+      <p class="section-tag">Tous formats disponibles</p>
+      <h3>Mini · Moyen · <em>XXL</em></h3>
+      <p class="formats-desc">Chaque format est adapté à un usage spécifique. Du mini sachet boutique au grand sac événementiel, nous couvrons tous vos besoins avec la même qualité d'impression.</p>
+      <div class="formats-specs">
+        <div class="fspec">
+          <div class="fspec-name">FORMAT MINI</div>
+          <div class="fspec-dim">18 × 8 × 22 cm</div>
+          <div class="fspec-use">Bijouteries · Parfumeries</div>
+          <div class="fspec-price">30 000 FCFA / 100 pcs</div>
+        </div>
+        <div class="fspec">
+          <div class="fspec-name">FORMAT MOYEN</div>
+          <div class="fspec-dim">25 × 11 × 30 cm</div>
+          <div class="fspec-use">Boutiques · Événements</div>
+          <div class="fspec-price">45 000 FCFA / 100 pcs</div>
+        </div>
+        <div class="fspec">
+          <div class="fspec-name">FORMAT XXL</div>
+          <div class="fspec-dim">35 × 14 × 42 cm</div>
+          <div class="fspec-use">Grandes surfaces · Foires</div>
+          <div class="fspec-price">60 000 FCFA / 100 pcs</div>
+        </div>
+      </div>
+      <a href="#commande" class="btn-primary" style="margin-top:32px;display:inline-block">Obtenir un devis gratuit</a>
+    </div>
+  </div>
+
+</section>
+
+<style>
+/* ── PRODUCTS SHOWCASE ── */
+.products-showcase {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.pcard {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.pcard:hover {
+  box-shadow: 0 16px 48px rgba(92,61,46,0.12);
+  transform: translateY(-4px);
+}
+
+.pcard-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  z-index: 2;
+}
+
+.pcard-img-wrap {
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  position: relative;
+  background: var(--cream);
+}
+.pcard-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.pcard:hover .pcard-img-wrap img { transform: scale(1.06); }
+
+.pcard-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,22,18,0.4);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.pcard:hover .pcard-overlay { opacity: 1; }
+
+.pcard-body { padding: 24px; }
+
+.pcard-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.pcard-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.pcard-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.stock-badge {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.stock-badge.in-stock { background: #e8f5e9; color: #2e7d32; }
+.stock-badge.low-stock { background: #fff3e0; color: #e65100; }
+
+.attr-block { margin-bottom: 18px; }
+.attr-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* Size grid */
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 6px;
+}
+.size-btn {
+  border: 1px solid var(--border);
+  padding: 10px 8px;
+  text-align: center;
+  cursor: none;
+  transition: border-color 0.25s, background 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.size-btn:hover { border-color: var(--caramel); }
+.size-btn.active { border-color: var(--caramel); background: rgba(196,136,58,0.07); }
+.sz-name { font-size: 11px; font-weight: 500; color: var(--ink); letter-spacing: 0.1em; text-transform: uppercase; }
+.sz-dim { font-size: 9px; color: var(--muted); font-weight: 300; }
+.sz-price { font-size: 10px; color: var(--caramel); font-weight: 500; margin-top: 2px; }
+
+/* Color swatches */
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.color-swatch {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  cursor: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+}
+.color-swatch:hover { transform: scale(1.2); }
+.color-swatch.active { box-shadow: 0 0 0 2px var(--warm-white), 0 0 0 4px var(--caramel); transform: scale(1.15); }
+.custom-color {
+  background: linear-gradient(135deg, #f5a, #fa0, #0af, #a5f);
+  color: white;
+  font-size: 13px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Stock bar */
+.stock-bar-wrap { margin-bottom: 20px; }
+.stock-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.stock-qty { font-weight: 500; }
+.stock-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.stock-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+
+.pcard-cta {
+  display: block;
+  text-align: center;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px;
+  text-decoration: none;
+  transition: background 0.3s;
+  font-weight: 400;
+}
+.pcard-cta:hover { background: var(--caramel); }
+
+/* FORMATS BANNER */
+.formats-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-top: 20px;
+  overflow: hidden;
+}
+.formats-img { overflow: hidden; }
+.formats-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+.formats-img:hover img { transform: scale(1.04); }
+
+.formats-content {
+  padding: 60px 56px;
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.formats-content .section-tag { color: var(--gold); }
+.formats-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.formats-content h3 em { color: var(--gold); font-style: italic; }
+.formats-desc {
+  font-size: 13px;
+  color: rgba(245,240,232,0.65);
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+
+.formats-specs {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+.fspec {
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 14px;
+  transition: border-color 0.3s;
+}
+.fspec:hover { border-color: var(--gold); }
+.fspec-name { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; font-weight: 500; }
+.fspec-dim { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--cream); margin-bottom: 4px; }
+.fspec-use { font-size: 10px; color: rgba(245,240,232,0.5); margin-bottom: 8px; font-weight: 300; }
+.fspec-price { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: 0.05em; }
+
+@media (max-width: 900px) {
+  .products-showcase { grid-template-columns: 1fr; }
+  .formats-banner { grid-template-columns: 1fr; }
+  .formats-img { min-height: 260px; }
+  .formats-content { padding: 48px 24px; }
+  .formats-specs { grid-template-columns: 1fr; gap: 10px; }
+  .size-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+
+<!-- PERSONNALISATION -->
+<section id="personalisation" class="personalization">
+  <div class="perso-visual">
+    <div class="perso-monogram">M</div>
+  </div>
+  <div class="perso-content">
+    <div class="reveal">
+      <p class="section-tag">Personnalisation</p>
+      <h2>Votre sac,<br><em>votre signature</em></h2>
+    </div>
+    <div class="perso-options reveal">
+      <div class="perso-option">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <div class="option-title">Broderie & Monogramme</div>
+          <div class="option-desc">Initiales, prénoms, dates — brodés à la main sur votre pièce</div>
+        </div>
+      </div>
+      <div class="perso-option">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="option-title">Choix de la matière</div>
+          <div class="option-desc">Cuir, daim, toile, canvas — plus de 20 matières disponibles</div>
+        </div>
+      </div>
+      <div class="perso-option">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg>
+        </div>
+        <div>
+          <div class="option-title">Palette de couleurs</div>
+          <div class="option-desc">Plus de 40 coloris, contrastes, bi-ton — ou sur nuancier Pantone</div>
+        </div>
+      </div>
+      <div class="perso-option">
+        <div class="option-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div>
+          <div class="option-title">Quincaillerie & Accessoires</div>
+          <div class="option-desc">Boucles dorées, argentées, charms, breloques personnalisés</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="avis">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-tag">Ils nous font confiance</p>
+      <h2>Vos <em>témoignages</em></h2>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Un sac magnifique, les initiales sont brodées avec une précision remarquable. Je l'ai offert à ma meilleure amie pour son anniversaire, elle était aux larmes.</p>
+      <div class="testi-author">Sophie M. — Paris, novembre 2024</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">La qualité dépasse toutes mes attentes. Le service client est attentionné, les délais respectés. Je recommande sans hésiter à toute mon entourage.</p>
+      <div class="testi-author">Claire D. — Lyon, janvier 2025</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">J'avais une idée précise en tête et ils l'ont réalisée à la perfection. Le résultat est unique, élégant, exactement ce que je voulais. Je reviendrai.</p>
+      <div class="testi-author">Amina K. — Bordeaux, mars 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="commande">
+  <div class="cta-content reveal">
+    <p class="section-tag" style="color: var(--gold);">Commande sur mesure</p>
+    <h2>Commencez votre<br><em>création</em> aujourd'hui</h2>
+    <p>Décrivez-nous votre projet et nous vous recontacterons sous 24h pour établir votre devis personnalisé et gratuit.</p>
+  </div>
+  <div class="reveal">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Marie">
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="marie@exemple.fr">
+      </div>
+      <div class="form-group">
+        <label>Type de sac souhaité</label>
+        <select>
+          <option value="">Choisissez un modèle</option>
+          <option>Le Classique</option>
+          <option>L'Organiseur</option>
+          <option>Le Mini Baguette</option>
+          <option>Autre / Sur mesure complet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Décrivez votre projet</label>
+        <textarea placeholder="Couleur, matière, personnalisation, occasion..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="alert('Merci ! Nous vous recontacterons sous 24h.')">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo" style="margin-bottom:20px;display:flex">
+      <img src="1000027343.png" alt="Emballage & Co." onerror="this.style.display='none'" style="height:44px">
+      <div class="logo-text">Emballage &amp; Co.
+        <small>Pro &amp; Premium · Sénégal</small>
+      </div>
+    </a>
+    <p>Créateur de sacs personnalisés pro &amp; premium depuis 2024. Votre marque, notre mission.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#personalisation">Personnalisation</a></li>
+      <li><a href="#processus">Notre processus</a></li>
+      <li><a href="#avis">Avis clients</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Informations</h4>
+    <ul>
+      <li><a href="#">À propos</a></li>
+      <li><a href="#">Livraison & Retours</a></li>
+      <li><a href="#">Entretien du sac</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="mailto:contact@emballageco.sn">contact@emballageco.sn</a></li>
+      <li><a href="tel:+221700000000">+221 70 000 00 00</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Emballage &amp; Co. — Tous droits réservés · Sénégal</p>
+  <p>Politique de confidentialité · Mentions légales · CGV</p>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .pcard, .process-step, .size-btn, .color-swatch').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '60px'; ring.style.height = '60px'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Size selector — only within the same pcard
+  function selectSize(btn, productId) {
+    const card = btn.closest('.pcard');
+    card.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Color selector — only within the same pcard
+  function selectColor(swatch) {
+    const card = swatch.closest('.pcard');
+    card.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    swatch.classList.add('active');
+    const colorName = swatch.getAttribute('title') || 'Personnalisée';
+    if (colorName === 'Couleur personnalisée') {
+      const sec = document.getElementById('commande');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+</script>
+</body>
+</html>
